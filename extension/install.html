@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TabFlow — Install Companion</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@400;500;600&display=swap');
+  :root {
+    --bg: #0b0d12; --bg2: #121620; --bg3: #181d28;
+    --green: #3dff8f; --amber: #fbbf24; --red: #f87171; --blue: #60a5fa;
+    --text: #e2e8f0; --dim: #64748b; --mid: #94a3b8;
+    --border: rgba(255,255,255,0.07);
+    --mono: 'Space Mono', monospace; --sans: 'DM Sans', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 40px 20px; }
+  .wrap { max-width: 680px; width: 100%; }
+  .logo { display: flex; align-items: center; gap: 12px; margin-bottom: 36px; }
+  .logo-box { width: 40px; height: 40px; background: linear-gradient(135deg,#1a2e1a,#0d1a0d); border: 1px solid rgba(61,255,143,0.3); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  h1 { font-family: var(--mono); font-size: 22px; font-weight: 700; color: var(--text); }
+  .subtitle { font-size: 14px; color: var(--mid); margin-top: 4px; }
+  .section { margin-bottom: 28px; }
+  .section h2 { font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--green); margin-bottom: 12px; }
+  .os-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+  .os-tab { padding: 8px 18px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg2); color: var(--dim); font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s; }
+  .os-tab.active { border-color: rgba(61,255,143,0.35); background: rgba(61,255,143,0.08); color: var(--green); }
+  .os-panel { display: none; }
+  .os-panel.active { display: block; }
+  .step { display: flex; gap: 14px; margin-bottom: 16px; }
+  .step-num { width: 24px; height: 24px; border-radius: 50%; background: rgba(61,255,143,0.12); border: 1px solid rgba(61,255,143,0.25); color: var(--green); font-family: var(--mono); font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+  .step-text { font-size: 14px; color: var(--mid); line-height: 1.6; }
+  .step-text strong { color: var(--text); }
+  code { font-family: var(--mono); font-size: 12px; background: var(--bg3); border: 1px solid var(--border); padding: 2px 7px; border-radius: 4px; color: var(--amber); }
+  .cmd-block { background: var(--bg3); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; font-family: var(--mono); font-size: 12px; color: var(--amber); margin: 8px 0; white-space: pre; overflow-x: auto; position: relative; }
+  .copy-btn { position: absolute; top: 8px; right: 8px; padding: 3px 9px; border-radius: 4px; background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: var(--dim); font-size: 10px; cursor: pointer; font-family: var(--mono); transition: all .2s; }
+  .copy-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.15); }
+  .note { background: rgba(251,191,36,0.06); border: 1px solid rgba(251,191,36,0.18); border-radius: 8px; padding: 12px 14px; font-size: 13px; color: var(--amber); line-height: 1.6; margin-top: 8px; }
+  .success { background: rgba(61,255,143,0.06); border: 1px solid rgba(61,255,143,0.2); border-radius: 8px; padding: 16px; text-align: center; }
+  .success h3 { color: var(--green); font-family: var(--mono); margin-bottom: 6px; }
+  .success p { font-size: 13px; color: var(--mid); }
+  .check-btn { display: inline-block; margin-top: 12px; padding: 9px 20px; background: rgba(61,255,143,0.12); border: 1px solid rgba(61,255,143,0.3); color: var(--green); border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 13px; transition: all .2s; }
+  .check-btn:hover { background: rgba(61,255,143,0.18); }
+  #statusMsg { font-family: var(--mono); font-size: 12px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo">
+    <div class="logo-box">⎘</div>
+    <div>
+      <h1>TabFlow Companion</h1>
+      <div class="subtitle">One-time setup to enable OS application switching</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Why is this needed?</h2>
+    <div class="step">
+      <div class="step-num">?</div>
+      <div class="step-text">
+        Browser extensions are <strong>sandboxed</strong> — they cannot directly control other applications on your computer. The TabFlow Companion is a tiny Python script that runs locally and bridges this gap. It listens on <code>localhost:27843</code> and uses your OS's native APIs to focus any open window.
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>1. Choose your OS</h2>
+    <div class="os-tabs">
+      <div class="os-tab active" data-os="win">🪟 Windows</div>
+      <div class="os-tab" data-os="mac">🍎 macOS</div>
+      <div class="os-tab" data-os="linux">🐧 Linux</div>
+    </div>
+
+    <!-- Windows -->
+    <div class="os-panel active" id="panel-win">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          <strong>Download the companion folder</strong> — you already have it next to this page. Open a Command Prompt in the <code>companion/</code> folder.
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <strong>Run the installer:</strong>
+          <div class="cmd-block">install_windows.bat<button class="copy-btn" data-copy="install_windows.bat">copy</button></div>
+          This installs Python dependencies and creates a desktop shortcut.
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          Or run directly without installing:
+          <div class="cmd-block">python tabflow_companion.py<button class="copy-btn" data-copy="python tabflow_companion.py">copy</button></div>
+        </div>
+      </div>
+      <div class="note">
+        💡 For best results, also install <code>pip install pywin32</code> — this gives native Win32 window focus control. Without it, PowerShell is used as a fallback.
+      </div>
+    </div>
+
+    <!-- macOS -->
+    <div class="os-panel" id="panel-mac">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          <strong>Open Terminal</strong> and navigate to the <code>companion/</code> folder.
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <strong>Run the installer:</strong>
+          <div class="cmd-block">chmod +x install_mac.sh &amp;&amp; ./install_mac.sh<button class="copy-btn" data-copy="chmod +x install_mac.sh && ./install_mac.sh">copy</button></div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          <strong>Grant Accessibility permission</strong> when prompted:
+          System Settings → Privacy &amp; Security → Accessibility → enable Terminal
+        </div>
+      </div>
+      <div class="note">
+        💡 macOS uses AppleScript (<code>osascript</code>) to focus app windows — this requires Accessibility permission but works with any app.
+      </div>
+    </div>
+
+    <!-- Linux -->
+    <div class="os-panel" id="panel-linux">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          <strong>Install wmctrl</strong> (recommended):
+          <div class="cmd-block">sudo apt install wmctrl<button class="copy-btn" data-copy="sudo apt install wmctrl">copy</button></div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <strong>Run the installer:</strong>
+          <div class="cmd-block">chmod +x install_linux.sh &amp;&amp; ./install_linux.sh<button class="copy-btn" data-copy="chmod +x install_linux.sh && ./install_linux.sh">copy</button></div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          Or run directly: <div class="cmd-block">python3 tabflow_companion.py<button class="copy-btn" data-copy="python3 tabflow_companion.py">copy</button></div>
+        </div>
+      </div>
+      <div class="note">
+        💡 Works on X11. For Wayland: install <code>xdotool</code> and ensure XWayland is active.
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>2. Verify it's working</h2>
+    <div class="success">
+      <h3 id="statusIcon">⟳ Checking companion status…</h3>
+      <p id="statusMsg"></p>
+      <div class="check-btn" id="checkBtn">Check Again</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// OS tab switching
+document.querySelectorAll('.os-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.os-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.os-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('panel-' + tab.dataset.os).classList.add('active');
+  });
+});
+
+// Copy buttons
+document.querySelectorAll('.copy-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(btn.dataset.copy).then(() => {
+      btn.textContent = 'copied!';
+      setTimeout(() => btn.textContent = 'copy', 1500);
+    });
+  });
+});
+
+// Check companion
+async function checkCompanion() {
+  const icon = document.getElementById('statusIcon');
+  const msg  = document.getElementById('statusMsg');
+  icon.textContent = '⟳ Checking…';
+  try {
+    const r = await fetch('http://localhost:27843/ping', { signal: AbortSignal.timeout(2000) });
+    const j = await r.json();
+    if (j.ok) {
+      icon.textContent  = '✓ Companion is online!';
+      icon.style.color  = 'var(--green)';
+      msg.textContent   = 'Platform: ' + j.platform + ' · You can close this page and use TabFlow.';
+    } else {
+      throw new Error('bad response');
+    }
+  } catch (_) {
+    icon.textContent = '✗ Companion not detected';
+    icon.style.color = 'var(--red)';
+    msg.textContent  = 'Start the companion app then click "Check Again".';
+  }
+}
+
+document.getElementById('checkBtn').addEventListener('click', checkCompanion);
+checkCompanion();
+</script>
+</body>
+</html>
